@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module mips(
+module mips #(parameter IMEM_FILE = "")(
     input  wire        clk,
     input  wire        reset,
     output reg  [31:0] pc,
@@ -39,7 +39,7 @@ module mips(
         else       pc <= next_pc;
     end
 
-    imem imem_inst (
+    imem #(.IMEM_FILE(IMEM_FILE)) imem_inst (
         .addr(pc),
         .instr(instr)
     );

@@ -1,95 +1,34 @@
 # Single-Cycle MIPS-Like Processor with Memory Interface
 
-A 32-bit educational processor implemented in Verilog. It fetches and executes a small set of arithmetic, logic, memory, branch, and jump instructions using a single-cycle datapath and a separate data-memory interface.
+A 32-bit educational single-cycle CPU in modular Verilog, supporting ADD, SUB, AND, OR, signed SLT, ADDI, LW, SW, BEQ and J. It uses a separate asynchronous-read data-memory interface.
 
-## Project status
+![Single-cycle processor architecture](docs/architecture.png)
 
-The modular design has been run in EDA Playground using Icarus Verilog. The shared simulation log reports **14 passing directed checks**. These checks provide evidence for the included test program, not exhaustive verification. Synthesis, timing, and FPGA implementation have not been verified here.
+This is a MIPS-like subset, not a complete MIPS32 implementation: arithmetic wraps; branch and jump delay slots, exceptions, interrupts and wait states are absent. Unsupported R-type function encodings are not guaranteed to be no-ops. The CPU and register file update on rising edges. The reference memory permits aligned byte addresses 0..1020, returns zero on invalid reads, ignores invalid writes and is not reset. Instruction addresses outside the 1 KiB instruction space alias. Synchronous FPGA block RAM requires a timing or architectural change.
 
-## Supported instructions
+## Run verification
 
-- **R-type:** `add`, `sub`, `and`, `or`, `slt` (signed).
-- **Immediate and memory:** `addi`, `lw`, `sw`.
-- **Control flow:** `beq`, `j`.
+Install Icarus Verilog and run from the project root:
 
-This is a MIPS-like teaching subset, not a complete MIPS32 implementation. In particular, it omits branch/jump delay slots, overflow and address exceptions, interrupts, and memory wait states. Arithmetic wraps on overflow. The memory model uses combinational reads; using synchronous FPGA block RAM would require a timing or architectural change.
-
-## Datapath overview
-
-The program counter selects an instruction from instruction memory. The control unit decodes it, the register file supplies operands, and the ALU performs an operation or computes a memory address. A load selects memory data for register write-back; a store writes register data to memory. The next PC selects sequential execution, a taken branch, or a jump. The PC and register file update on rising clock edges.
-
-The register file has 32 registers with register zero hardwired to zero. The included data memory supports aligned byte addresses from 0 to 1020; invalid reads return zero and invalid writes are ignored. The instruction memory uses PC bits 9:2 and aliases outside its 1 KiB range. Reset clears the PC and registers but does not clear data memory.
-
-## Repository contents
-
-- `rtl/mips.v` — top-level processor and datapath connections.
-- `rtl/alu.v`, `rtl/alu_control.v` — ALU and operation decoder.
-- `rtl/control_unit.v` — instruction control signals.
-- `rtl/regfile.v`, `rtl/imem.v`, `rtl/data_memory.v` — registers and memory models.
-- `tb/tb_mips.v` — self-checking testbench.
-- [`report/report.pdf`](report/report.pdf) — project report.
-- [`result/project-screenshot.png`](result/project-screenshot.png) — simulation waveform screenshot.
-- [`docs/team_guide.md`](docs/team_guide.md) — team workflow and module guide.
-
-## Run the simulation locally
-
-Install Icarus Verilog (`iverilog` and `vvp`) and run these commands from the repository root. **The testbench expects a file named `test.hex` in the repository root.** If it is not in your checkout, create it with the contents below before running the simulation:
-
-```text
-20010005
-2002fffd
-00221820
-00222022
-00222824
-00223025
-0041382a
-ac030000
-8c080000
-11030001
-200a0063
-2009002a
-10220001
-200b0007
-ac0b0004
-08000011
-200a0058
-20000001
-08000012
-00000000
-00000000
-00000000
-00000000
-00000000
+```sh
+mkdir -p results
+iverilog -g2012 -Wall -s tb_mips -o /tmp/mips_sim rtl/*.v tb/tb_mips.v
+vvp /tmp/mips_sim
 ```
 
-Compile and run:
+The self-checking testbench loads `programs/test.hex` and `programs/array_sum.hex`, runs 25 checks and writes `results/mips.vcd`. The array-sum program adds 4, 7, -2 and 9 to produce 18 at byte address 16. The testbench initializes memories; its directed checks are not exhaustive. A saved log and waveform are in `results/`. GTKWave can open the VCD.
 
-```bash
-iverilog -g2012 -s tb_mips -o sim rtl/*.v tb/tb_mips.v
-vvp sim
-```
+The optional CPU parameter `IMEM_FILE` initializes the instruction memory from a readmemh file where supported. Unspecified ROM words remain uninitialized; programs should not execute them.
 
-The expected final message is `PASS: all checks completed`. A missing `test.hex` prevents the instruction program from loading. The simulator creates `dump.vcd` in the current directory. If GTKWave is installed, view it with:
+## Phase II deliverables
 
-```bash
-gtkwave dump.vcd
-```
+- `rtl/`, `tb/`: modular CPU, reference memory and expanded testbench.
+- `programs/`: instruction test and array-sum source and machine code.
+- `results/`: simulation log, waveform and generic synthesis log.
+- `synthesis/`: Yosys script and synthesis notes.
+- `report/final_report.pdf`: final report. The individual contributions were marked as proposed in the earlier report and require team confirmation.
+- `docs/architecture.png`: project design diagram.
 
+For generic synthesis run `yosys -l results/synthesis.txt synthesis/synth.ys`. The recorded Yosys 0.71 result is 2,519 cells including five scope metadata cells for the CPU with the array-sum ROM; it excludes the separate data memory. These are not FPGA utilization, physical area, timing or frequency measurements. Target-specific synthesis and an FPGA demonstration remain future work.
 
-## Verification
-
-The testbench checks register-zero protection, positive and negative immediates, five R-type operations, store/load results, taken and untaken branches, and jump behavior. The waveform screenshot shows a store of `2` to address `0` followed by a load from the same address. More boundary, unsupported-instruction, and timing tests are needed for broader confidence.
-
-## Team
-
-- Ravichandra Shinde
-- Sayooj S B
-- Satya Prakash
-- Shobhit Bararia
-- Siddharth Dangi
-
-See the report and Git history for the group's agreed and actual contributions.
-
-## Demonstration video
-
-Add the link to the recorded prototype video here once it is available to the evaluator.
+The project team is Ravichandra Shinde, Sayooj S B, Satya Prakash, Shobhit Bararia and Siddharth Dangi. The repository's main branch contains the existing demonstration video.

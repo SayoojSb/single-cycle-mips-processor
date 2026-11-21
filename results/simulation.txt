@@ -1,0 +1,29 @@
+VCD info: dumpfile results/mips.vcd opened for output.
+PASS zero register = 00000000
+PASS addi positive = 00000005
+PASS addi negative = fffffffd
+PASS add = 00000002
+PASS sub = 00000008
+PASS and = 00000005
+PASS or = fffffffd
+PASS signed slt = 00000001
+PASS store = 00000002
+PASS load = 00000002
+PASS taken branch = 0000002a
+PASS skipped instructions = 00000000
+PASS not taken branch = 00000007
+PASS second store = 00000007
+PASS jump loop pc = 00000048
+PASS array sum = 00000012
+PASS loop count = 00000000
+PASS array jump pc = 00000028
+PASS unaligned read = 00000000
+PASS out-of-range read = 00000000
+PASS invalid writes ignored = 12345678
+PASS unsupported opcode no write = 00000055
+PASS reset pc = 00000000
+PASS reset register = 00000000
+PASS reset preserves memory = 12345678
+25 checks, 0 failures
+PASS: all checks completed
+tb/tb_mips.v:35: $finish called at 766000 (1ps)

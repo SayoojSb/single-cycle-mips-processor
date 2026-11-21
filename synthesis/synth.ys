@@ -1,0 +1,11 @@
+read_verilog rtl/alu.v rtl/alu_control.v rtl/control_unit.v rtl/imem.v rtl/mips.v rtl/regfile.v
+chparam -set IMEM_FILE "programs/array_sum.hex" mips
+hierarchy -check -top mips
+flatten
+proc
+opt
+memory
+opt
+techmap
+opt
+stat

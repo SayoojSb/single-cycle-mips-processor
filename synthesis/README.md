@@ -1,0 +1,3 @@
+# Generic synthesis
+
+Run `yosys -l results/synthesis.txt synthesis/synth.ys` from the repository root. This flow initializes the instruction ROM from `programs/array_sum.hex`, flattens the modular CPU and reports generic cells. The reference data memory is external and is excluded. The saved log was generated with YoWASP Yosys 0.71 and reports 2,519 cells, including five scope metadata cells. These are program- and tool-dependent generic counts, not FPGA resource usage, physical area, or timing. Choose a target, clock constraints and compatible memory architecture for a hardware implementation.

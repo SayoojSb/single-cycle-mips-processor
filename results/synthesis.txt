@@ -1,0 +1,1112 @@
+
+-- Executing script file `synthesis/synth.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/alu.v
+Parsing Verilog input from `rtl/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/alu_control.v
+Parsing Verilog input from `rtl/alu_control.v' to AST representation.
+Generating RTLIL representation for module `\alu_control'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/control_unit.v
+Parsing Verilog input from `rtl/control_unit.v' to AST representation.
+Generating RTLIL representation for module `\control_unit'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/imem.v
+Parsing Verilog input from `rtl/imem.v' to AST representation.
+Generating RTLIL representation for module `\imem'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/mips.v
+Parsing Verilog input from `rtl/mips.v' to AST representation.
+Generating RTLIL representation for module `\mips'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/regfile.v
+Parsing Verilog input from `rtl/regfile.v' to AST representation.
+Generating RTLIL representation for module `\regfile'.
+Successfully finished Verilog frontend.
+Parameter \IMEM_FILE = 176'01110000011100100110111101100111011100100110000101101101011100110010111101100001011100100111001001100001011110010101111101110011011101010110110100101110011010000110010101111000
+
+7. Executing AST frontend in derive mode using pre-parsed AST for module `\mips'.
+Parameter \IMEM_FILE = 176'01110000011100100110111101100111011100100110000101101101011100110010111101100001011100100111001001100001011110010101111101110011011101010110110100101110011010000110010101111000
+Generating RTLIL representation for module `$paramod$49f2113681ae52072d437f8ec3ac60ae2c18344e\mips'.
+
+8. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1. Analyzing design hierarchy..
+Top module:  \mips
+Used module:     \alu
+Used module:     \alu_control
+Used module:     \regfile
+Used module:     \control_unit
+Used module:     \imem
+Parameter \IMEM_FILE = 176'01110000011100100110111101100111011100100110000101101101011100110010111101100001011100100111001001100001011110010101111101110011011101010110110100101110011010000110010101111000
+
+8.2. Executing AST frontend in derive mode using pre-parsed AST for module `\imem'.
+Parameter \IMEM_FILE = 176'01110000011100100110111101100111011100100110000101101101011100110010111101100001011100100111001001100001011110010101111101110011011101010110110100101110011010000110010101111000
+Generating RTLIL representation for module `$paramod$49f2113681ae52072d437f8ec3ac60ae2c18344e\imem'.
+
+8.3. Analyzing design hierarchy..
+Top module:  \mips
+Used module:     \alu
+Used module:     \alu_control
+Used module:     \regfile
+Used module:     \control_unit
+Used module:     $paramod$49f2113681ae52072d437f8ec3ac60ae2c18344e\imem
+
+8.4. Analyzing design hierarchy..
+Top module:  \mips
+Used module:     \alu
+Used module:     \alu_control
+Used module:     \regfile
+Used module:     \control_unit
+Used module:     $paramod$49f2113681ae52072d437f8ec3ac60ae2c18344e\imem
+Removing unused module `\imem'.
+Removed 1 unused modules.
+
+9. Executing FLATTEN pass (flatten design).
+Deleting now unused module regfile.
+Deleting now unused module $paramod$49f2113681ae52072d437f8ec3ac60ae2c18344e\imem.
+Deleting now unused module control_unit.
+Deleting now unused module alu_control.
+Deleting now unused module alu.
+<suppressed ~5 debug messages>
+
+10. Executing PROC pass (convert processes to netlists).
+
+10.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\mips.$flatten\imem_inst.$rtl/imem.v:8$proc$155'.
+Removing empty process `mips.$flatten\imem_inst.$rtl/imem.v:8$proc$155'.
+Cleaned up 1 empty switch.
+
+10.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $flatten\ac_inst.$rtl/alu_control.v:8$proc$9 in module mips.
+Marked 2 switch rules as full_case in process $flatten\rf_inst.$rtl/regfile.v:20$proc$65 in module mips.
+Marked 1 switch rules as full_case in process $flatten\cu_inst.$rtl/control_unit.v:14$proc$10 in module mips.
+Marked 1 switch rules as full_case in process $flatten\alu_inst.$rtl/alu.v:10$proc$1 in module mips.
+Marked 1 switch rules as full_case in process $rtl/mips.v:37$proc$152 in module mips.
+Removed a total of 0 dead cases.
+
+10.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 46 assignments to connections.
+
+10.4. Executing PROC_INIT pass (extract init attributes).
+
+10.5. Executing PROC_ARST pass (detect async resets in processes).
+
+10.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+10.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\mips.$flatten\ac_inst.$rtl/alu_control.v:8$proc$9'.
+     1/2: $flatten\ac_inst.$2\alu_ctrl[3:0]
+     2/2: $flatten\ac_inst.$1\alu_ctrl[3:0]
+Creating decoders for process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+     1/39: $flatten\rf_inst.$2$memwr$\regs$rtl/regfile.v:24$58_EN[31:0]$140
+     2/39: $flatten\rf_inst.$2$memwr$\regs$rtl/regfile.v:24$58_DATA[31:0]$139
+     3/39: $flatten\rf_inst.$2$memwr$\regs$rtl/regfile.v:24$58_ADDR[4:0]$138
+     4/39: $flatten\rf_inst.$1\i[31:0]
+     5/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$57_EN[31:0]$132
+     6/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$56_EN[31:0]$131
+     7/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$55_EN[31:0]$130
+     8/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$54_EN[31:0]$129
+     9/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$53_EN[31:0]$128
+    10/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$52_EN[31:0]$127
+    11/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$51_EN[31:0]$126
+    12/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$50_EN[31:0]$125
+    13/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$49_EN[31:0]$124
+    14/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$48_EN[31:0]$123
+    15/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$47_EN[31:0]$122
+    16/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$46_EN[31:0]$121
+    17/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$45_EN[31:0]$120
+    18/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$44_EN[31:0]$119
+    19/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$43_EN[31:0]$118
+    20/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$42_EN[31:0]$117
+    21/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$41_EN[31:0]$116
+    22/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$40_EN[31:0]$115
+    23/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$39_EN[31:0]$114
+    24/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$38_EN[31:0]$113
+    25/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$37_EN[31:0]$112
+    26/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$36_EN[31:0]$111
+    27/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$35_EN[31:0]$110
+    28/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$34_EN[31:0]$109
+    29/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$33_EN[31:0]$108
+    30/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$32_EN[31:0]$107
+    31/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$31_EN[31:0]$106
+    32/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$30_EN[31:0]$105
+    33/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$29_EN[31:0]$104
+    34/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$28_EN[31:0]$103
+    35/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$27_EN[31:0]$102
+    36/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:22$26_EN[31:0]$101
+    37/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:24$58_EN[31:0]$135
+    38/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:24$58_DATA[31:0]$134
+    39/39: $flatten\rf_inst.$1$memwr$\regs$rtl/regfile.v:24$58_ADDR[4:0]$133
+Creating decoders for process `\mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+     1/8: $flatten\cu_inst.$1\alu_op[1:0]
+     2/8: $flatten\cu_inst.$1\reg_write[0:0]
+     3/8: $flatten\cu_inst.$1\reg_dst[0:0]
+     4/8: $flatten\cu_inst.$1\jump[0:0]
+     5/8: $flatten\cu_inst.$1\branch[0:0]
+     6/8: $flatten\cu_inst.$1\mem_write[0:0]
+     7/8: $flatten\cu_inst.$1\mem_to_reg[0:0]
+     8/8: $flatten\cu_inst.$1\alu_src[0:0]
+Creating decoders for process `\mips.$flatten\alu_inst.$rtl/alu.v:10$proc$1'.
+     1/1: $flatten\alu_inst.$1\result[31:0]
+Creating decoders for process `\mips.$rtl/mips.v:37$proc$152'.
+     1/1: $0\pc[31:0]
+
+10.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\mips.\ac_inst.alu_ctrl' from process `\mips.$flatten\ac_inst.$rtl/alu_control.v:8$proc$9'.
+No latch inferred for signal `\mips.\cu_inst.alu_op' from process `\mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+No latch inferred for signal `\mips.\cu_inst.reg_dst' from process `\mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+No latch inferred for signal `\mips.\cu_inst.alu_src' from process `\mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+No latch inferred for signal `\mips.\cu_inst.mem_to_reg' from process `\mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+No latch inferred for signal `\mips.\cu_inst.reg_write' from process `\mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+No latch inferred for signal `\mips.\cu_inst.mem_write' from process `\mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+No latch inferred for signal `\mips.\cu_inst.branch' from process `\mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+No latch inferred for signal `\mips.\cu_inst.jump' from process `\mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+No latch inferred for signal `\mips.\alu_inst.result' from process `\mips.$flatten\alu_inst.$rtl/alu.v:10$proc$1'.
+
+10.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\mips.\rf_inst.i' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$357' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$26_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$358' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$27_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$359' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$28_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$360' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$29_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$361' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$30_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$362' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$31_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$363' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$32_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$364' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$33_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$365' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$34_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$366' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$35_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$367' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$36_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$368' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$37_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$369' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$38_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$370' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$39_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$371' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$40_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$372' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$41_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$373' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$42_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$374' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$43_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$375' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$44_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$376' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$45_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$377' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$46_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$378' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$47_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$379' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$48_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$380' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$49_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$381' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$50_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$382' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$51_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$383' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$52_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$384' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$53_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$385' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$54_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$386' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$55_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$387' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$56_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$388' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:22$57_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$389' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:24$58_ADDR' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$390' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:24$58_DATA' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$391' with positive edge clock.
+Creating register for signal `\mips.$flatten\rf_inst.$memwr$\regs$rtl/regfile.v:24$58_EN' using process `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+  created $dff cell `$procdff$392' with positive edge clock.
+Creating register for signal `\mips.\pc' using process `\mips.$rtl/mips.v:37$proc$152'.
+  created $dff cell `$procdff$393' with positive edge clock.
+
+10.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+10.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\mips.$flatten\ac_inst.$rtl/alu_control.v:8$proc$9'.
+Removing empty process `mips.$flatten\ac_inst.$rtl/alu_control.v:8$proc$9'.
+Found and cleaned up 2 empty switches in `\mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+Removing empty process `mips.$flatten\rf_inst.$rtl/regfile.v:20$proc$65'.
+Found and cleaned up 1 empty switch in `\mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+Removing empty process `mips.$flatten\cu_inst.$rtl/control_unit.v:14$proc$10'.
+Found and cleaned up 1 empty switch in `\mips.$flatten\alu_inst.$rtl/alu.v:10$proc$1'.
+Removing empty process `mips.$flatten\alu_inst.$rtl/alu.v:10$proc$1'.
+Found and cleaned up 1 empty switch in `\mips.$rtl/mips.v:37$proc$152'.
+Removing empty process `mips.$rtl/mips.v:37$proc$152'.
+Cleaned up 7 empty switches.
+
+10.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+<suppressed ~11 debug messages>
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 182 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 174 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$191.
+    dead port 1/2 on $mux $procmux$185.
+    dead port 1/2 on $mux $procmux$179.
+    dead port 2/2 on $mux $procmux$168.
+Removed 4 multiplexer ports.
+<suppressed ~114 debug messages>
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips.
+    New ctrl vector for $pmux cell $procmux$343: $auto$opt_reduce.cc:137:opt_pmux$428
+    New ctrl vector for $pmux cell $procmux$310: $auto$opt_reduce.cc:137:opt_pmux$430
+    Consolidated identical input bits for $mux cell $procmux$290:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$290_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$290_Y [0]
+      New connections: $procmux$290_Y [31:1] = { $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] $procmux$290_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$287:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$287_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$287_Y [0]
+      New connections: $procmux$287_Y [31:1] = { $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] $procmux$287_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$284:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$284_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$284_Y [0]
+      New connections: $procmux$284_Y [31:1] = { $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] $procmux$284_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$281:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$281_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$281_Y [0]
+      New connections: $procmux$281_Y [31:1] = { $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] $procmux$281_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$278:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$278_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$278_Y [0]
+      New connections: $procmux$278_Y [31:1] = { $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] $procmux$278_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$275:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$275_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$275_Y [0]
+      New connections: $procmux$275_Y [31:1] = { $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$272:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$272_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$272_Y [0]
+      New connections: $procmux$272_Y [31:1] = { $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] $procmux$272_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$269:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$269_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$269_Y [0]
+      New connections: $procmux$269_Y [31:1] = { $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] $procmux$269_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$266:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$266_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$266_Y [0]
+      New connections: $procmux$266_Y [31:1] = { $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$263:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$263_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$263_Y [0]
+      New connections: $procmux$263_Y [31:1] = { $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] $procmux$263_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$260:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$260_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$260_Y [0]
+      New connections: $procmux$260_Y [31:1] = { $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] $procmux$260_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$257:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$257_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$257_Y [0]
+      New connections: $procmux$257_Y [31:1] = { $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] $procmux$257_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$254:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$254_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$254_Y [0]
+      New connections: $procmux$254_Y [31:1] = { $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] $procmux$254_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$251:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$251_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$251_Y [0]
+      New connections: $procmux$251_Y [31:1] = { $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] $procmux$251_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$248:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$248_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$248_Y [0]
+      New connections: $procmux$248_Y [31:1] = { $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] $procmux$248_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$245:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$245_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$245_Y [0]
+      New connections: $procmux$245_Y [31:1] = { $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] $procmux$245_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$242:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$242_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$242_Y [0]
+      New connections: $procmux$242_Y [31:1] = { $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] $procmux$242_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$239:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$239_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$239_Y [0]
+      New connections: $procmux$239_Y [31:1] = { $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] $procmux$239_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$236:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$236_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$236_Y [0]
+      New connections: $procmux$236_Y [31:1] = { $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] $procmux$236_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$233:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$233_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$233_Y [0]
+      New connections: $procmux$233_Y [31:1] = { $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] $procmux$233_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$230:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$230_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$230_Y [0]
+      New connections: $procmux$230_Y [31:1] = { $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] $procmux$230_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$227:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$227_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$227_Y [0]
+      New connections: $procmux$227_Y [31:1] = { $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] $procmux$227_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$224:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$224_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$224_Y [0]
+      New connections: $procmux$224_Y [31:1] = { $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$221:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$221_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$221_Y [0]
+      New connections: $procmux$221_Y [31:1] = { $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] $procmux$221_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$218:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$218_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$218_Y [0]
+      New connections: $procmux$218_Y [31:1] = { $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] $procmux$218_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$215:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$215_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$215_Y [0]
+      New connections: $procmux$215_Y [31:1] = { $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] $procmux$215_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$212:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$212_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$212_Y [0]
+      New connections: $procmux$212_Y [31:1] = { $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] $procmux$212_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$209:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$209_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$209_Y [0]
+      New connections: $procmux$209_Y [31:1] = { $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] $procmux$209_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$206:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$206_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$206_Y [0]
+      New connections: $procmux$206_Y [31:1] = { $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] $procmux$206_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$203:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$203_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$203_Y [0]
+      New connections: $procmux$203_Y [31:1] = { $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] $procmux$203_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$200:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$200_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$200_Y [0]
+      New connections: $procmux$200_Y [31:1] = { $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] $procmux$200_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$197:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$197_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$197_Y [0]
+      New connections: $procmux$197_Y [31:1] = { $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] $procmux$197_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$176:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$176_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$176_Y [0]
+      New connections: $procmux$176_Y [31:1] = { $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] $procmux$176_Y [0] }
+  Optimizing cells in module \mips.
+    Consolidated identical input bits for $mux cell $procmux$293:
+      Old ports: A=$flatten\rf_inst.$2$memwr$\regs$rtl/regfile.v:24$58_EN[31:0]$140, B=0, Y=$procmux$293_Y
+      New ports: A=$procmux$176_Y [0], B=1'0, Y=$procmux$293_Y [0]
+      New connections: $procmux$293_Y [31:1] = { $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] $procmux$293_Y [0] }
+  Optimizing cells in module \mips.
+Performed a total of 36 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 172 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 141 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 110 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+<suppressed ~186 debug messages>
+Removed a total of 62 cells.
+
+11.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$357 ($dff) from module mips (D = 32, Q = \rf_inst.i).
+Adding SRST signal on $procdff$393 ($dff) from module mips (D = $rtl/mips.v:35$ternary$151_Y, Q = \pc, rval = 0).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 1-bit at position 5 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$431 ($dffe) from module mips.
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+Removed 6 unused cells and 244 unused wires.
+<suppressed ~7 debug messages>
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+
+11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips.
+Performed a total of 0 changes.
+
+11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 103 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Removed a total of 0 cells.
+
+11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+
+11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+
+11.16. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing MEMORY pass.
+
+12.1. Executing OPT_MEM pass (optimize memories).
+mips.imem_inst.mem: removing const-0 lane 19
+mips.imem_inst.mem: removing const-0 lane 20
+mips.imem_inst.mem: removing const-0 lane 23
+mips.imem_inst.mem: removing const-0 lane 24
+mips.imem_inst.mem: removing const-0 lane 25
+mips.imem_inst.mem: removing const-0 lane 30
+Performed a total of 1 transformations.
+
+12.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 496 transformations.
+
+12.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing mips.rf_inst.regs write port 0.
+  Analyzing mips.rf_inst.regs write port 1.
+  Analyzing mips.rf_inst.regs write port 2.
+  Analyzing mips.rf_inst.regs write port 3.
+  Analyzing mips.rf_inst.regs write port 4.
+  Analyzing mips.rf_inst.regs write port 5.
+  Analyzing mips.rf_inst.regs write port 6.
+  Analyzing mips.rf_inst.regs write port 7.
+  Analyzing mips.rf_inst.regs write port 8.
+  Analyzing mips.rf_inst.regs write port 9.
+  Analyzing mips.rf_inst.regs write port 10.
+  Analyzing mips.rf_inst.regs write port 11.
+  Analyzing mips.rf_inst.regs write port 12.
+  Analyzing mips.rf_inst.regs write port 13.
+  Analyzing mips.rf_inst.regs write port 14.
+  Analyzing mips.rf_inst.regs write port 15.
+  Analyzing mips.rf_inst.regs write port 16.
+  Analyzing mips.rf_inst.regs write port 17.
+  Analyzing mips.rf_inst.regs write port 18.
+  Analyzing mips.rf_inst.regs write port 19.
+  Analyzing mips.rf_inst.regs write port 20.
+  Analyzing mips.rf_inst.regs write port 21.
+  Analyzing mips.rf_inst.regs write port 22.
+  Analyzing mips.rf_inst.regs write port 23.
+  Analyzing mips.rf_inst.regs write port 24.
+  Analyzing mips.rf_inst.regs write port 25.
+  Analyzing mips.rf_inst.regs write port 26.
+  Analyzing mips.rf_inst.regs write port 27.
+  Analyzing mips.rf_inst.regs write port 28.
+  Analyzing mips.rf_inst.regs write port 29.
+  Analyzing mips.rf_inst.regs write port 30.
+  Analyzing mips.rf_inst.regs write port 31.
+  Analyzing mips.rf_inst.regs write port 32.
+
+12.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+12.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\rf_inst.regs'[0] in module `\mips':
+    no output FF found.
+Checking read port `\rf_inst.regs'[1] in module `\mips':
+    no output FF found.
+Checking read port `\imem_inst.mem'[0] in module `\mips':
+    no output FF found.
+Checking read port address `\rf_inst.regs'[0] in module `\mips':
+    no address FF found.
+Checking read port address `\rf_inst.regs'[1] in module `\mips':
+    no address FF found.
+Checking read port address `\imem_inst.mem'[0] in module `\mips':
+    merged address FF to cell.
+
+12.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+
+12.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory mips.rf_inst.regs by address:
+Consolidating write ports of memory mips.rf_inst.regs by address:
+  Merging ports 0, 1 (address 0).
+  Merging ports 0, 2 (address 0).
+  Merging ports 0, 3 (address 0).
+  Merging ports 0, 4 (address 0).
+  Merging ports 0, 5 (address 0).
+  Merging ports 0, 6 (address 0).
+  Merging ports 0, 7 (address 0).
+  Merging ports 0, 8 (address 0).
+  Merging ports 0, 9 (address 0).
+  Merging ports 0, 10 (address 0).
+  Merging ports 0, 11 (address 0).
+  Merging ports 0, 12 (address 0).
+  Merging ports 0, 13 (address 0).
+  Merging ports 0, 14 (address 0).
+  Merging ports 0, 15 (address 0).
+  Merging ports 0, 16 (address 0).
+  Merging ports 0, 17 (address 0).
+  Merging ports 0, 18 (address 0).
+  Merging ports 0, 19 (address 0).
+  Merging ports 0, 20 (address 0).
+  Merging ports 0, 21 (address 0).
+  Merging ports 0, 22 (address 0).
+  Merging ports 0, 23 (address 0).
+  Merging ports 0, 24 (address 0).
+  Merging ports 0, 25 (address 0).
+  Merging ports 0, 26 (address 0).
+  Merging ports 0, 27 (address 0).
+  Merging ports 0, 28 (address 0).
+  Merging ports 0, 29 (address 0).
+  Merging ports 0, 30 (address 0).
+  Merging ports 0, 31 (address 0).
+Consolidating write ports of memory mips.rf_inst.regs by address:
+Consolidating write ports of memory mips.rf_inst.regs using sat-based resource sharing:
+
+12.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+12.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+
+12.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \rf_inst.regs in module \mips:
+  created 32 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 62 $mux cells.
+  write interface: 64 write mux blocks.
+Mapping memory \imem_inst.mem in module \mips:
+  created 256 $dff cells and 0 static cells of width 26.
+Extracted data FF from read port 0 of mips.imem_inst.mem: $\imem_inst.mem$rdreg[0]
+  read interface: 1 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+
+13. Executing OPT pass (performing simple optimizations).
+
+13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+<suppressed ~370 debug messages>
+
+13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 325 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Removed a total of 0 cells.
+
+13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][15]$689.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][15]$689.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][14]$686.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][14]$686.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][13]$683.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][13]$683.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][12]$680.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][12]$680.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][11]$677.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][11]$677.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][10]$674.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][10]$674.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][9]$671.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][9]$671.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][8]$668.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][8]$668.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][7]$665.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][7]$665.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][6]$662.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][6]$662.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][5]$659.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][5]$659.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][4]$656.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][4]$656.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][3]$653.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][3]$653.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][4][2]$650.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][4][2]$650.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][3][7]$641.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][3][7]$641.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][3][6]$638.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][3][6]$638.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][3][5]$635.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][3][5]$635.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][3][4]$632.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][3][4]$632.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][3][3]$629.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][3][3]$629.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][3][2]$626.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][3][2]$626.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[1][3][1]$623.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[1][3][1]$623.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][15]$596.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][15]$596.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][14]$593.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][14]$593.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][13]$590.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][13]$590.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][12]$587.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][12]$587.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][11]$584.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][11]$584.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][10]$581.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][10]$581.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][9]$578.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][9]$578.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][8]$575.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][8]$575.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][7]$572.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][7]$572.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][6]$569.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][6]$569.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][5]$566.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][5]$566.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][4][4]$563.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][4][4]$563.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][3][7]$548.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][3][7]$548.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][3][6]$545.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][3][6]$545.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][3][5]$542.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][3][5]$542.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][3][4]$539.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][3][4]$539.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][3][3]$536.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][3][3]$536.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][3][2]$533.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][3][2]$533.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][2][3]$524.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][2][3]$524.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][2][2]$521.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][2][2]$521.
+    dead port 1/2 on $mux $memory\rf_inst.regs$rdmux[0][2][1]$518.
+    dead port 2/2 on $mux $memory\rf_inst.regs$rdmux[0][2][1]$518.
+Removed 84 multiplexer ports.
+<suppressed ~266 debug messages>
+
+13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips.
+Performed a total of 0 changes.
+
+13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 283 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Removed a total of 0 cells.
+
+13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+Removed 130 unused cells and 885 unused wires.
+<suppressed ~155 debug messages>
+
+13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+
+13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~122 debug messages>
+
+13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips.
+Performed a total of 0 changes.
+
+13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 153 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Removed a total of 0 cells.
+
+13.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\rf_inst.regs[0]$442 ($dff) from module mips (D = $memory\rf_inst.regs$wrmux[0][1][0]$y$747, Q = \rf_inst.regs[0]).
+Adding EN signal on $memory\rf_inst.regs[1]$444 ($dff) from module mips (D = $memory\rf_inst.regs$wrmux[1][1][0]$y$767, Q = \rf_inst.regs[1]).
+Adding EN signal on $memory\rf_inst.regs[2]$446 ($dff) from module mips (D = $memory\rf_inst.regs$wrmux[2][1][0]$y$787, Q = \rf_inst.regs[2]).
+Adding EN signal on $memory\rf_inst.regs[3]$448 ($dff) from module mips (D = $memory\rf_inst.regs$wrmux[3][1][0]$y$805, Q = \rf_inst.regs[3]).
+Adding EN signal on $memory\rf_inst.regs[4]$450 ($dff) from module mips (D = $memory\rf_inst.regs$wrmux[4][1][0]$y$825, Q = \rf_inst.regs[4]).
+Adding EN signal on $memory\rf_inst.regs[5]$452 ($dff) from module mips (D = $memory\rf_inst.regs$wrmux[5][1][0]$y$841, Q = \rf_inst.regs[5]).
+Adding EN signal on $memory\rf_inst.regs[6]$454 ($dff) from module mips (D = $memory\rf_inst.regs$wrmux[6][1][0]$y$857, Q = \rf_inst.regs[6]).
+Adding EN signal on $memory\rf_inst.regs[7]$456 ($dff) from module mips (D = $memory\rf_inst.regs$wrmux[7][1][0]$y$873, Q = \rf_inst.regs[7]).
+
+13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+
+13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+<suppressed ~8 debug messages>
+
+13.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~122 debug messages>
+
+13.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips.
+Performed a total of 0 changes.
+
+13.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 161 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 154 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+13.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+13.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+
+13.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~124 debug messages>
+
+13.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips.
+Performed a total of 0 changes.
+
+13.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 154 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Removed a total of 0 cells.
+
+13.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+
+13.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+
+13.30. Finished fast OPT passes. (There is nothing left to do.)
+
+14. Executing TECHMAP pass (map to technology primitives).
+
+14.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+14.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $mux.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $logic_not.
+Running "alumacc" on wrapper $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=32:A_WIDTH=32:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=32:A_WIDTH=32:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=32:A_WIDTH=32:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $dff.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$2653f68ddb8eab7b1907b4a20767b72a824a7a36\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~1196 debug messages>
+
+15. Executing OPT pass (performing simple optimizations).
+
+15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+<suppressed ~1362 debug messages>
+
+15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 3203 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2963 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2854 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2790 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2755 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2733 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2711 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2695 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2676 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2661 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2640 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2634 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2620 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2611 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2597 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2590 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2579 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2575 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2570 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2569 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2568 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+<suppressed ~1905 debug messages>
+Removed a total of 635 cells.
+
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips.
+Performed a total of 0 changes.
+
+15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 2568 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Removed a total of 0 cells.
+
+15.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$4419 ($_SDFF_PP0_) from module mips (D = $rtl/mips.v:35$ternary$150_Y [0], Q = \pc [0], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$4420 ($_SDFF_PP0_) from module mips (D = $rtl/mips.v:35$ternary$150_Y [1], Q = \pc [1], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$4440 ($_SDFF_PP0_) from module mips (D = $rtl/mips.v:35$ternary$150_Y [21], Q = \pc [21], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$4441 ($_SDFF_PP0_) from module mips (D = $rtl/mips.v:35$ternary$150_Y [22], Q = \pc [22], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$4444 ($_SDFF_PP0_) from module mips (D = $rtl/mips.v:35$ternary$150_Y [25], Q = \pc [25], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$4445 ($_SDFF_PP0_) from module mips (D = $rtl/mips.v:35$ternary$150_Y [26], Q = \pc [26], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$4446 ($_SDFF_PP0_) from module mips (D = $rtl/mips.v:35$ternary$150_Y [27], Q = \pc [27], rval = 1'0).
+
+15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+Removed 48 unused cells and 642 unused wires.
+<suppressed ~51 debug messages>
+
+15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+<suppressed ~1 debug messages>
+
+15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips.
+Performed a total of 0 changes.
+
+15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 2533 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2527 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Computing hashes of 2521 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+15.13. Executing OPT_DFF pass (perform DFF optimizations).
+Handling D = Q on $auto$ff.cc:337:slice$7137 ($_SDFF_PP0_) from module mips (conecting SRST instead).
+Handling D = Q on $auto$ff.cc:337:slice$7144 ($_SDFF_PP0_) from module mips (conecting SRST instead).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$7144 ($_DFFE_PP_) from module mips.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$7137 ($_DFFE_PP_) from module mips.
+
+15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~1 debug messages>
+
+15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+
+15.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips.
+Performed a total of 0 changes.
+
+15.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips'.
+Computing hashes of 2519 cells of `\mips'.
+Finding duplicate cells in `\mips'.
+Removed a total of 0 cells.
+
+15.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips..
+
+15.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips.
+
+15.23. Finished fast OPT passes. (There is nothing left to do.)
+
+16. Printing statistics.
+
+=== mips ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      776 wires
+     3375 wire bits
+       69 public wires
+     1121 public wire bits
+        8 ports
+      163 port bits
+     2519 cells
+      533   $_AND_
+      256   $_DFFE_PP_
+       15   $_DFF_P_
+      993   $_MUX_
+       72   $_NOT_
+      399   $_OR_
+       30   $_SDFF_PP0_
+      216   $_XOR_
+        5   $scopeinfo
+
+End of script. Logfile hash: ae3951eeae, time: 0.34s, user: 0.35s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 27% 15x opt_expr (0 sec), 20% 13x opt_merge (0 sec), ...
